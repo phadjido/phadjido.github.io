@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panagiotis E. Hadjidoukas, Associate Professor and Head of the Laboratory for Computing, University of Patras. Research in parallel and distributed computing, HPC and runtime systems.">
+  <title>Panagiotis E. Hadjidoukas</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --fg: #1d2330;
+      --muted: #5b6475;
+      --line: #e3e7ee;
+      --accent: #0b5cad;
+      --accent-soft: #e8f1fb;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1420;
+        --card: #171e2d;
+        --fg: #e6eaf2;
+        --muted: #9aa4b8;
+        --line: #26304a;
+        --accent: #7ab8ff;
+        --accent-soft: #1c2a42;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, #1b3b6f 100%);
+      color: #fff;
+      padding: 3.5rem 0 3rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .hero .title { margin: 0; font-size: 1.1rem; opacity: 0.95; }
+    .hero .affil { margin: 0.25rem 0 0; font-size: 0.95rem; opacity: 0.8; }
+    .chips { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .chips a {
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.08);
+    }
+    .chips a:hover { background: rgba(255,255,255,0.2); text-decoration: none; }
+
+    /* Sections */
+    main { padding: 2rem 0 1rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.1em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    h3 { font-size: 1rem; margin: 1.25rem 0 0.4rem; color: var(--fg); }
+    h3:first-child { margin-top: 0; }
+    ul { margin: 0; padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .muted { color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+    .tags li {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* Timeline */
+    .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+    .timeline li {
+      position: relative;
+      padding: 0 0 1.1rem 1.1rem;
+      margin: 0;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .when { font-weight: 600; font-size: 0.92rem; color: var(--accent); display: block; }
+    .timeline .sub { color: var(--muted); font-size: 0.95rem; }
+
+    /* Publications */
+    .pub {
+      border-left: 3px solid var(--line);
+      padding: 0.1rem 0 0.1rem 0.9rem;
+      margin: 0 0 1rem;
+    }
+    .pub:last-child { margin-bottom: 0; }
+    .pub .sw { display: inline-block; margin-top: 0.2rem; font-size: 0.9rem; }
+    .pub .sw.na { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: #fff4d6;
+      color: #7a5600;
+      border-radius: 6px;
+      padding: 0.05rem 0.45rem;
+      margin-left: 0.3rem;
+      vertical-align: middle;
+    }
+    @media (prefers-color-scheme: dark) {
+      .badge { background: #3a2f10; color: #ffd66b; }
+    }
+
+    .contact a { font-weight: 600; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 0 3rem;
+    }
+    footer a { color: var(--muted); text-decoration: underline; }
+
+    @media (max-width: 560px) {
+      section { padding: 1.2rem; }
+      .hero { padding: 2.5rem 0 2.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Panagiotis E. Hadjidoukas</h1>
+    <p class="title">Associate Professor, Head of the Laboratory for Computing (Computer Center)</p>
+    <p class="affil">Division of Computer Software, Computer Engineering and Informatics Department, University of Patras</p>
+    <nav class="chips" aria-label="Profiles">
+      <a href="https://orcid.org/0000-0002-2528-7568">ORCID</a>
+      <a href="https://scholar.google.ch/citations?user=rWIwygQAAAAJ">Google Scholar</a>
+      <a href="https://github.com/phadjido">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="research">
+    <h2>Research Interests</h2>
+    <ul class="tags">
+      <li>Parallel and distributed computing</li>
+      <li>Runtime support for parallel programming models</li>
+      <li>Thread and system libraries</li>
+      <li>Application parallelization</li>
+      <li>Automation of AI, parallel and distributed machine and deep learning</li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li>
+        <span class="when">2003 · PhD, Computer Science and Engineering</span>
+        <div>University of Patras, Greece</div>
+        <div class="sub">"Runtime Support for Shared Memory and Message Passing Programming Models on Clusters of Multiprocessors". Advisor: Theodore S. Papatheodorou. Co-advisor: Eleftherios D. Polychronopoulos.</div>
+      </li>
+      <li>
+        <span class="when">2001 · MSc, Computer Science and Engineering</span>
+        <div>University of Patras, Greece</div>
+        <div class="sub">"Extending Windows Fibers for Efficient Multiprogramming on Win32 Platforms"</div>
+      </li>
+      <li>
+        <span class="when">1998 · Diploma, Computer Engineering and Informatics</span>
+        <div>University of Patras, Greece</div>
+        <div class="sub">"Implementation of a User-Level CPU Manager in Linux"</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="positions">
+    <h2>Prior Positions</h2>
+    <ul class="timeline">
+      <li>
+        <span class="when">2018 – 2021</span>
+        <div>Researcher / Visiting Scientist, IBM Research, Zurich</div>
+      </li>
+      <li>
+        <span class="when">2012 – 2018</span>
+        <div>Postdoctoral Researcher (2012–2014), Senior Assistant / Lecturer (since 2015)</div>
+        <div class="sub">Chair of Computational Science, D-MAVT, ETH Zurich, Switzerland</div>
+      </li>
+      <li>
+        <span class="when">2011 – 2012</span>
+        <div>Adjunct Assistant Professor (part time)</div>
+        <div class="sub">Computer Engineering and Informatics Department, University of Patras, Greece</div>
+      </li>
+      <li>
+        <span class="when">2006 – 2012</span>
+        <div>Adjunct Assistant Professor</div>
+        <div class="sub">Department of Computer Science and Engineering, University of Ioannina, Greece</div>
+      </li>
+      <li>
+        <span class="when">2006 – 2012</span>
+        <div>Adjunct Assistant Professor (part time)</div>
+        <div class="sub">Department of Computer Engineering, Technological Educational Institute of Epirus, Greece</div>
+      </li>
+      <li>
+        <span class="when">2004 – 2005</span>
+        <div>Postdoctoral Researcher</div>
+        <div class="sub">IRISA-INRIA, Rennes, France</div>
+      </li>
+      <li>
+        <span class="when">2001 – 2002</span>
+        <div>Software Engineer and Developer</div>
+        <div class="sub">Daedalus Networks Ltd, Patras, Greece (acquired by Bytemobile / Citrix Systems)</div>
+      </li>
+      <li>
+        <span class="when">1998 – 2003</span>
+        <div>Research Assistant</div>
+        <div class="sub">High Performance Information Systems Laboratory, University of Patras, Greece</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <ul class="tags">
+      <li>Software and Programming of High Performance Systems</li>
+      <li>Operating Systems</li>
+      <li>Parallel Processing</li>
+      <li>Principles of Programming Languages and Compilers</li>
+      <li>Compilers for Embedded Systems (postgraduate)</li>
+      <li>High Performance Computing for Data Sciences (postgraduate)</li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2>Publications and Software</h2>
+
+    <h3>System Software and Tools for HPC</h3>
+    <div class="pub">
+      "Nested Parallelism in the OMPi OpenMP/C Compiler". Euro-Par 2007: 662–671<br>
+      <a class="sw" href="http://www.cs.uoi.gr/~ompi/">Software: OMPi</a>
+    </div>
+    <div class="pub">
+      "A Runtime Library for Platform-Independent Task Parallelism". PDP 2012: 229–236<br>
+      <a class="sw" href="https://github.com/phadjido/torc_lite">Software: torc_lite</a>
+    </div>
+    <div class="pub">
+      "torcpy: Supporting Task Parallelism in Python". SoftwareX 12, 100517<br>
+      <a class="sw" href="https://github.com/ibm/torc_py">Software: torc_py</a>
+    </div>
+
+    <h3>Numerical Optimization, Differentiation and Uncertainty Quantification</h3>
+    <div class="pub">
+      "NDL v2.0: A new version of the numerical differentiation library exploiting parallel architectures". Computer Physics Communications, 185(7): 2217–2219 (2014)<br>
+      <a class="sw" href="http://cpc.cs.qub.ac.uk/summaries/AEDG_v2_0.html">Software: NDL v2.0</a>
+    </div>
+    <div class="pub">
+      "Π4U: Bayesian Computational Tools for Uncertainty Quantification and Reliability of Complex Models". Journal of Computational Physics, 284: 1–21 (2015)<br>
+      <a class="sw" href="https://github.com/cselab/pi4u">Software: Π4U</a>
+    </div>
+    <div class="pub">
+      "p-MEMPSODE: Parallel and irregular memetic global optimization". Computer Physics Communications, 197: 190–211 (2015)<br>
+      <a class="sw" href="http://cpc.cs.qub.ac.uk/summaries/AEXJ_v1_0.html">Software: p-MEMPSODE</a>
+    </div>
+
+    <h3>Extreme Scale Simulations</h3>
+    <div class="pub">
+      "11 PFLOP/s simulations of cloud cavitation collapse". SC 2013: 3 (2013) <span class="badge">ACM Gordon Bell Prize Winner</span><br>
+      <a class="sw" href="https://github.com/cselab/CUBISM-MPCF">Software: CUBISM-MPCF</a>
+    </div>
+    <div class="pub">
+      "The in-silico lab-on-a-chip: petascale and high-throughput simulations of microfluidics at cell resolution". SC 2015: 2 (2015) <span class="badge">ACM Gordon Bell Prize Finalist</span><br>
+      <a class="sw" href="https://github.com/uDeviceX/uDeviceX">Software: uDeviceX</a>
+    </div>
+
+    <h3>HPC Simulations and Benchmarks</h3>
+    <div class="pub">
+      "Porting optimized HPCG 3.1 for IBM BG/Q to IBM POWER9". BOF at SC18<br>
+      <a class="sw" href="https://github.com/IBM/HPCG">Software: IBM HPCG</a>
+    </div>
+    <div class="pub">
+      "A microbenchmark study of OpenMP overheads under nested parallelism". IWOMP 2008: 1–12 (2008)<br>
+      <span class="sw na">Software: not publicly available</span>
+    </div>
+    <div class="pub">
+      "TendonMech: An open source high performance code to compute the mechanical behavior of tendon fascicles". SoftwareX 9: 324–227 (2018)<br>
+      <a class="sw" href="https://github.com/ElsevierSoftwareX/SOFTX_2018_257">Software: TendonMech</a>
+    </div>
+    <div class="pub">
+      "Parallelization of a Monte Carlo particle transport simulation code". Computer Physics Communications 181(5): 928–936 (2010)<br>
+      <span class="sw na">Software: not publicly available</span>
+    </div>
+    <div class="pub">
+      "More green and less blue water in the Alps during warmer summers". Nature Climate Change 10: 155–161 (2020)<br>
+      <span class="sw na">Software: not publicly available</span>
+    </div>
+
+    <h3>Data Mining, Compression and Computer Vision</h3>
+    <div class="pub">
+      "A Parallel Data Compression Framework for Large Scale 3D Scientific Data". arXiv preprint arXiv:1903.07761<br>
+      <a class="sw" href="https://github.com/phadjido/CubismZ">Software: CubismZ</a>
+    </div>
+    <div class="pub">
+      "Nested OpenMP Parallelization of a Hierarchical Data Clustering Algorithm". Parallel Processing Letters 20(2): 187–208 (2010)<br>
+      <span class="sw na">Software: not publicly available (yet)</span>
+    </div>
+    <div class="pub">
+      "A high-performance face detection system". Concurrency and Computation: Practice and Experience, 21(15): 1819–1837 (2009)<br>
+      <span class="sw na">Software: not publicly available (yet)</span>
+    </div>
+
+    <h3>Windows Programming</h3>
+    <div class="pub">
+      "A Device Driver for W2K Signals". Dr. Dobb's Journal (Windows Developer Magazine) 12(8) (2001)<br>
+      <a class="sw" href="http://www.drdobbs.com/a-device-driver-for-w2k-signals/184416344">Read the article</a>
+    </div>
+    <div class="pub">
+      2 articles and 1 Tip/Trick on threads at <a href="http://www.codeproject.com/Members/xdoukas">The Code Project</a>
+    </div>
+  </section>
+
+  <section id="teaching-past">
+    <h2>Teaching (Past)</h2>
+    <ul class="timeline">
+      <li>
+        <span class="when">2016 – 2018 · Lecturer, ETH Zurich</span>
+        <div class="sub">High Performance Computing for Science and Engineering (I and II) (co-teaching)</div>
+        <div class="sub">Computational Science Seminar (co-teaching)</div>
+        <div class="sub">Uncertainty Quantification and Data Analysis in Applied Sciences (co-teaching)</div>
+      </li>
+      <li>
+        <span class="when">2012 – 2015 · Teaching Assistant, ETH Zurich</span>
+        <div class="sub">High Performance Computing for Science and Engineering (Head TA in 2014 and 2015)</div>
+        <div class="sub">Computational Engineering</div>
+      </li>
+      <li>
+        <span class="when">2006 – 2012 · Adjunct Assistant Professor, University of Ioannina</span>
+        <div class="sub">Programming of High Performance Systems; Operating Systems II; Introduction to Programming, Programming in C, Operating Systems and Integrated Digital Design (co-teaching)</div>
+      </li>
+      <li>
+        <span class="when">2011 – 2012 · Adjunct Assistant Professor, University of Patras</span>
+        <div class="sub">Software and Programming of High Performance Systems</div>
+      </li>
+      <li>
+        <span class="when">2006 – 2012 · Adjunct Assistant Professor, Technological Educational Institute of Epirus</span>
+        <div class="sub">Operating Systems; Distributed and Parallel Systems</div>
+      </li>
+      <li>
+        <span class="when">1998 – 2003 · Teaching Assistant, University of Patras</span>
+        <div class="sub">Introduction to Algorithms; Parallel Processing; High Performance Computing and Software; Numerical Methods for Differential Equations</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>E-mail: phadjido at ceid.upatras.gr</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="updated"></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var d = new Date(document.lastModified);
+    if (!isNaN(d)) {
+      document.getElementById("updated").textContent =
+        "Last updated " + d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    }
+  })();
+</script>
+
+<!-- Default Statcounter code for phadjido@ceid
+https://www.ceid.upatras.gr/webpages/faculty/phadjido/ -->
+<script type="text/javascript">
+var sc_project=12718384;
+var sc_invisible=1;
+var sc_security="df2d3358";
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/12718384/0/df2d3358/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+
+</body>
+</html>
